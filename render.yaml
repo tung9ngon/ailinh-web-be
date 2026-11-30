@@ -1,0 +1,22 @@
+# Render Blueprint – BE chạy bằng Dockerfile, gói free, Singapore (gần Atlas ap-southeast-1)
+services:
+  - type: web
+    name: ailinh-web-be
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI # chuỗi mongodb+srv://… của Atlas – anh tự dán trên Render
+        sync: false
+      - key: AILINH_DB
+        value: ailinh_web
+      - key: FE_URL # địa chỉ Vercel, ví dụ https://ailinh-web-fe.vercel.app
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: IP_HASH_SALT
+        generateValue: true
+      - key: REVALIDATE_SECRET # copy sang biến cùng tên bên Vercel
+        generateValue: true

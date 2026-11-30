@@ -10,7 +10,8 @@ import { tinTucForms } from './routes/tin-tuc-forms.js';
 import { tuyenDung } from './routes/tuyen-dung.js';
 
 export const app = express();
-app.set('trust proxy', 1); // FE (Next.js) chuyển tiếp /api/* sang BE
+// FE (Next.js) chuyển tiếp /api/* sang BE. Số lớp proxy tin cậy: 1 khi chạy chung máy; Vercel → Render cần nhiều hơn (TRUST_PROXY)
+app.set('trust proxy', Number(process.env.TRUST_PROXY ?? 1));
 app.disable('x-powered-by'); // không lộ tên khung phần mềm (B6)
 // Ảnh tải lên từ trang quản trị (TẠM lưu đĩa BE) – FE chuyển tiếp /uploads/* sang đây
 app.use('/uploads', (req, res, next) =>
