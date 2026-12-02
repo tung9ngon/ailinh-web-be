@@ -172,7 +172,7 @@ Website gọi `POST /api/resource/Lead` và gửi:
 | `notes` | `Vị trí: <position> · Nơi làm việc: <location>`, tối đa 140 ký tự |
 | `cover_letter` | `message` |
 | `resume_attachment` | `file_url` ở bước 1 |
-| `custom_web_code` | mã phiếu, vd `UV-261121-0001` |
+| `custom_web_code` | mã phiếu, vd `UV-20261121-0001` |
 
 - `job_title` là Link → Job Opening, nhưng ERP chưa có Job Opening nào, nên website không gửi trường này.
 - **Vướng:** `email_id` đang **bắt buộc** (kiểm trên site test và site chính thức), mà form ứng tuyển không thu email. **Hiện tại ERP sẽ từ chối mọi hồ sơ ứng tuyển**: phiếu được thử lại theo lịch rồi chuyển sang thất bại. Phải chọn một trong hai:

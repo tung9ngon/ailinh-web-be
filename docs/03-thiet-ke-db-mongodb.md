@@ -170,7 +170,7 @@ Một collection, phân loại bằng `type`. Validator dùng `oneOf`: mỗi `ty
 **Trường chung**
 | Trường | Kiểu | Ghi chú |
 |---|---|---|
-| **`code`** | string `^(GL\|MV\|TL\|SK\|UV)-yyMMdd-nnnn$` | Mã phiếu trả cho khách; unique. Số `nnnn` lấy từ `counters` |
+| **`code`** | string `^(GL\|MV\|TL\|SK)-yyMMdd-nnnn$`, riêng `UV-yyyyMMdd-nnnn` (từ 02/12/2026; mã UV cũ yyMMdd vẫn hợp lệ) | Mã phiếu trả cho khách; unique. Số `nnnn` lấy từ `counters` |
 | **`type`** | enum | `callback`, `sample_request`, `clearance_hold`, `event_registration`, `job_application` |
 | **`status`** | enum | `moi` → `dang_xu_ly` → `da_lien_he` → `hoan_tat`; hoặc `huy`, `spam` |
 | **`contact`** | `{name ≥2 ký tự, phone ^0\d{9}$, email?, org?, role?}` | SĐT chuẩn hoá trước khi lưu (`+84…` → `0…`) |
@@ -209,7 +209,7 @@ Index: `code` (unique); `{type, status, created_at:-1}` (hộp thư); `{contact.
 | Collection | Điểm chính |
 |---|---|
 | `staff_users` | `email` unique; `roles` ⊂ `admin, editor, sales, hr`; `password_hash` null nếu dùng SSO hoặc CMS tự quản lý user; `session_ver` tăng khi đăng xuất hoặc đổi mật khẩu → mọi phiên cũ hết hiệu lực |
-| `counters` | `_id = '<tiền tố>-<yyMMdd>'`; tăng bằng `findOneAndUpdate({_id}, {$inc: {seq: 1}}, {upsert: true, returnDocument: 'after'})` |
+| `counters` | `_id = '<tiền tố>-<yyMMdd>'` (UV: `<yyyyMMdd>`); tăng bằng `findOneAndUpdate({_id}, {$inc: {seq: 1}}, {upsert: true, returnDocument: 'after'})` |
 | `api_cache` | `_id` = khoá cache (vd `erp:thanh-ly`); `source` ∈ `erp, mbw`; TTL theo `expires_at`. Thời gian sống: `[thiếu: chốt cùng BE]` |
 | `integration_logs` | `source`, `operation`, `request_ref`, `http_status`, `duration_ms`, `ok`, `error`; TTL 90 ngày (đề xuất, chỉnh được) |
 | `audit_logs` | `actor_id`, `action`, `collection`, `doc_id`, `changes`, `at` |

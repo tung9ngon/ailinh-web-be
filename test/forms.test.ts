@@ -104,7 +104,7 @@ test('ứng tuyển: có CV pdf thật → UV-…, file nằm trong CV_DIR, gắ
   const r = await apply(person, { name: 'cv.pdf', bytes: pdf, type: 'application/pdf' });
   assert.equal(r.status, 201);
   const { id } = (await r.json()) as { id: string };
-  assert.match(id, /^UV-\d{6}-0001$/);
+  assert.match(id, /^UV-\d{8}-0001$/);
   const doc = await (await getDb()).collection('requests').findOne({ code: id });
   assert.ok(doc!.payload.job_id, 'gắn job_id theo tên vị trí đang mở');
   assert.equal(doc!.payload.cv.mime, 'application/pdf');

@@ -272,7 +272,7 @@ ensure('requests', {
   bsonType: 'object',
   required: ['code', 'type', 'status', 'contact', 'payload', 'erp', 'created_at', 'updated_at'],
   properties: {
-    code: { bsonType: 'string', pattern: '^(GL|MV|TL|SK|UV)-[0-9]{6}-[0-9]{4}$' },
+    code: { bsonType: 'string', pattern: '^(GL|MV|TL|SK|UV)-[0-9]{6}([0-9]{2})?-[0-9]{4}$' }, // UV từ 02/12/2026: yyyyMMdd; mã cũ yyMMdd vẫn hợp lệ
     type: { enum: ['callback', 'sample_request', 'clearance_hold', 'event_registration', 'job_application'] },
     status: { enum: ['moi', 'dang_xu_ly', 'da_lien_he', 'hoan_tat', 'huy', 'spam'] },
     contact: {
@@ -425,7 +425,7 @@ ensure('rate_limits', {
 ensure('counters', {
   bsonType: 'object',
   required: ['_id', 'seq'],
-  properties: { _id: str, seq: num }, // _id = '<tiền tố>-<yyMMdd>', vd 'MV-261120'
+  properties: { _id: str, seq: num }, // _id = '<tiền tố>-<yyMMdd>', vd 'MV-261120', riêng UV là yyyyMMdd
 });
 
 ensure('api_cache', {
