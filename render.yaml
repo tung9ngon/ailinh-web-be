@@ -20,3 +20,12 @@ services:
         generateValue: true
       - key: REVALIDATE_SECRET # copy sang biến cùng tên bên Vercel
         generateValue: true
+      # Đẩy phiếu sang ERP: worker chạy kèm API (Render free không có background worker)
+      - key: OUTBOX_IN_PROCESS
+        value: "1"
+      - key: ERP_BASE_URL # hiện trỏ site test, đổi sang https://erp.ailinh.com.vn khi lên chính thức
+        value: https://ailinh.mbwnext.com
+      - key: ERP_API_KEY # anh tự dán trên Render
+        sync: false
+      - key: ERP_API_SECRET # anh tự dán trên Render
+        sync: false

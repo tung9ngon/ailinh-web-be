@@ -72,3 +72,24 @@ async function log(db: Db, operation: string, ref: string, http: number | null, 
     source: 'erp', operation, request_ref: ref, http_status: http, duration_ms: ms, ok, error, created_at: new Date(),
   });
 }
+
+/** Vòng quét outbox: chạy runOnce mỗi OUTBOX_POLL_MS (mặc định 10s). Dùng cho `npm run worker` hoặc chạy kèm API (OUTBOX_IN_PROCESS=1). */
+export function startOutboxLoop(getDb: () => Promise<Db>) {
+  const every = Number(process.env.OUTBOX_POLL_MS) || 10_000;
+  let busy = false;
+  const tick = async () => {
+    if (busy) return;
+    busy = true;
+    try {
+      const r = await runOnce(await getDb());
+      if (r.synced || r.retry || r.failed || r.skipped) console.log(`[outbox] ${new Date().toISOString()}`, r);
+    } catch (e) {
+      console.error('[outbox] lỗi vòng xử lý', e);
+    } finally {
+      busy = false;
+    }
+  };
+  console.log(`Ái Linh outbox worker: quét mỗi ${every / 1000}s, ERP = ${process.env.ERP_BASE_URL ?? '(chưa cấu hình)'}`);
+  setInterval(tick, every);
+  tick();
+}
