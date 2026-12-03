@@ -37,7 +37,8 @@ function sniff(buf: Buffer, filename: string) {
   return extOk ? sig : null;
 }
 
-const upload = () => multer({ storage: multer.memoryStorage(), limits: { fileSize: cvMax(), files: 1, fields: 10 } });
+// defParamCharset utf8: trình duyệt gửi tên file dạng UTF-8; mặc định latin1 làm "ẢNH THẺ.pdf" thành "áº¢NH THáºº.pdf"
+const upload = () => multer({ storage: multer.memoryStorage(), defParamCharset: 'utf8', limits: { fileSize: cvMax(), files: 1, fields: 10 } });
 
 const schema = z.object({
   name: nameField,

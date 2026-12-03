@@ -101,13 +101,14 @@ const person = { name: 'Ứng viên D', tel: '0987654321', pos: 'Nhân viên kin
 const pdf = new TextEncoder().encode('%PDF-1.4\n% thử\n');
 
 test('ứng tuyển: có CV pdf thật → UV-…, file nằm trong CV_DIR, gắn đúng vị trí', async () => {
-  const r = await apply(person, { name: 'cv.pdf', bytes: pdf, type: 'application/pdf' });
+  const r = await apply(person, { name: 'ẢNH THẺ Ứng viên.pdf', bytes: pdf, type: 'application/pdf' });
   assert.equal(r.status, 201);
   const { id } = (await r.json()) as { id: string };
   assert.match(id, /^UV-\d{8}-0001$/);
   const doc = await (await getDb()).collection('requests').findOne({ code: id });
   assert.ok(doc!.payload.job_id, 'gắn job_id theo tên vị trí đang mở');
   assert.equal(doc!.payload.cv.mime, 'application/pdf');
+  assert.equal(doc!.payload.cv.filename, 'ẢNH THẺ Ứng viên.pdf', 'tên file tiếng Việt giữ nguyên dấu (trình duyệt gửi UTF-8)');
   assert.deepEqual(await readdir(CV_DIR), [doc!.payload.cv.storage_key]);
   // không CV, vị trí ngoài danh sách
   const r2 = await apply({ ...person, pos: 'Vị trí khác', loc: '' });
