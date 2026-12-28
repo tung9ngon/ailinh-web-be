@@ -24,10 +24,10 @@ Danh sách theo `PAGES` trong `assets/master.js`. Menu trái (`l`) và phải (`
 
 | # | Route | Tên trang | Vị trí | Dữ liệu | Tương tác / form |
 |---|---|---|---|---|---|
-| 1 | `/` | Trang chủ | – | Ảnh slider (CMS) | Slider tự chuyển 6,5 s; ô tìm kiếm; 5 thẻ lối tắt |
+| 1 | `/` | Trang chủ | – | Ảnh slider (CMS) | Slider tự chuyển 6,5 s; ô tìm kiếm; 4 thẻ lối tắt |
 | 2 | `/ve-ai-linh` | Về Ái Linh | Menu trái | Con số, 5 lời hứa, mạng lưới, thương hiệu, lãnh đạo (CMS) | Đếm số, bản đồ chấm |
 | 3 | `/san-pham` | Sản phẩm | Menu trái | Tĩnh: lớp vật liệu, 5 không gian, bảng tra danh mục; link ra ancuong.com | Không có form |
-| 4 | `/khach-hang-uu-tien` | Khách hàng ưu tiên | Menu trái | 5 hạng VIP Benefit 2026 (DB `membership_tiers`) | Xấp thẻ 3D, công cụ tính hạng (2 thanh kéo), bảng so sánh |
+| 4 | ~~`/khach-hang-uu-tien`~~ | Khách hàng ưu tiên | – | DB `membership_tiers` và API vẫn giữ | **Bỏ trang (28/12/2026):** khách đăng nhập ở Cổng Đối tác của MBW |
 | 5 | `/tin-tuc` | Tin tức | Menu phải | Bài viết, sự kiện (DB `articles`) | Tìm không dấu, lọc theo chuyên mục, xem thêm, đọc bài, **đăng ký sự kiện**, **nhận bản tin** |
 | 6 | `/tuyen-dung` | Tuyển dụng | Menu phải | Vị trí đang mở, "Người Ái Linh" (DB `jobs`, `people`) | Lọc theo khối, xem chi tiết, **gửi hồ sơ (có CV)** |
 | 7 | `/lien-he` | Liên hệ | Menu phải | 4 kênh, "Quý khách là ai?", điểm đến (DB `site_settings`, `locations`) | Tab nhóm khách, chép số, **form gọi lại** (`#callback`) |
