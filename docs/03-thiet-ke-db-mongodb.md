@@ -118,7 +118,8 @@ Cấu trúc đơn giản, xem script. Bổ sung 24/11/2026 (nguồn: prototype):
 | `event` | object \| null | `ev`: `start` (**bắt buộc nếu có event**), `end`, `where`, `audience` (`who`), `capacity`, `erp_campaign`, `registration_open`, `partner` (sự kiện dành cho đối tác) |
 | `link` | `{page, label}` \| null | `link` dạng `[id trang, chữ nút]` – nút dẫn tới một trang của site |
 | `search_text` | string | Tiêu đề + tóm tắt **đã bỏ dấu, chữ thường**; BE sinh khi lưu |
-| `seo`, `author_id`, `created_at`, `updated_at` | | |
+| `seo` | `{title, description, og_image}` | Nhập ở form soạn bài; ô trống thì dùng tiêu đề, tóm tắt, ảnh bìa của bài |
+| `author_id`, `created_at`, `updated_at` | | |
 
 Index: `slug` (unique); `{status, category, published_at:-1}`; `{status, featured, published_at:-1}`; `event.start` (chỉ bài `su-kien`); text index trên `search_text` (`default_language: 'none'`, để không bị bộ tách từ tiếng Anh làm sai).
 

@@ -6,7 +6,7 @@ import { revalidate } from '../../admin/revalidate.js';
 import { getDb } from '../../db.js';
 import { sendError, sendValidation } from '../../lib/http.js';
 import { escapeRegex, unaccent } from '../../lib/text.js';
-import { image, isoDate, slug } from './content-fields.js';
+import { image, isoDate, seo, slug } from './content-fields.js';
 
 /** Soạn / đăng bài viết và sự kiện – editor, admin (plan BE mục 3.4). Không xoá: chuyển trạng thái "archived". */
 export const adminArticles = Router();
@@ -51,6 +51,7 @@ const schema = z
       .nullable()
       .default(null),
     link: z.object({ page: slug, label: z.string().trim().min(1).max(80) }).nullable().default(null),
+    seo,
   })
   .refine((a) => !a.event || a.category === 'su-kien', { path: ['event'], error: 'Chỉ bài chuyên mục Sự kiện mới có lịch sự kiện' });
 
