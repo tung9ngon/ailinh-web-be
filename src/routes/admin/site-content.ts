@@ -6,7 +6,7 @@ import { requireStaff, staffOf, type Role } from '../../admin/auth.js';
 import { revalidate } from '../../admin/revalidate.js';
 import { getDb } from '../../db.js';
 import { sendError, sendValidation } from '../../lib/http.js';
-import { image, isoDate, sitePath, slug } from './content-fields.js';
+import { image, isoDate, seo, sitePath, slug } from './content-fields.js';
 
 /*
  * Quản trị đợt 2 (chốt 24/11/2026): người, thương hiệu, điểm đến, cài đặt site, banner trang chủ, trang (SEO),
@@ -179,10 +179,7 @@ export const adminPages = Router();
 adminPages.use(requireStaff('editor'));
 const pageSchema = z.object({
   status: z.enum(['built', 'coming_soon']),
-  seo: z
-    .object({ title: optStr(70), description: optStr(170), og_image: sitePath.nullable().default(null) })
-    .nullable()
-    .default(null),
+  seo,
 });
 adminPages.get('/', async (_req, res) => {
   res.json({ items: await (await getDb()).collection('pages').find().sort({ order: 1 }).toArray() });
@@ -190,10 +187,9 @@ adminPages.get('/', async (_req, res) => {
 adminPages.put('/:id', async (req, res) => {
   const parsed = pageSchema.safeParse(req.body ?? {});
   if (!parsed.success) return sendValidation(res, parsed.error);
-  const seo = parsed.data.seo && Object.fromEntries(Object.entries(parsed.data.seo).filter(([, v]) => v !== null));
   const r = await (await getDb()).collection('pages').updateOne(
     { _id: req.params.id as never },
-    { $set: { status: parsed.data.status, seo: seo ?? {}, updated_at: new Date() } },
+    { $set: { status: parsed.data.status, seo: parsed.data.seo, updated_at: new Date() } },
   );
   if (!r.matchedCount) return sendError(res, 404, 'not_found', 'Không tìm thấy trang');
   res.json({ ok: true, revalidated: await saved(res, 'pages', req.params.id, 'update', { status: parsed.data.status }, [], true) });

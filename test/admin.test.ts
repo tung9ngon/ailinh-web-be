@@ -185,6 +185,23 @@ test('bài viết: kiểm dữ liệu – sự kiện ngoài chuyên mục Sự 
   assert.equal(r.status, 400);
 });
 
+test('bài viết: SEO riêng từng bài – lưu, trả ra công khai, xoá về mặc định, chặn quá dài / ảnh ngoài site', async () => {
+  const ed = await login('bientap@al.vn');
+  const a = { ...article, slug: 'thu-seo', status: 'published' };
+  const pub = async () => (await (await fetch(`${base}/api/tin-tuc/thu-seo`)).json()) as any;
+  assert.equal((await ed('/bai-viet', json({ ...a, seo: { title: ' Tiêu đề Google ', description: 'Mô tả Google', og_image: null } }))).status, 201);
+  assert.deepEqual((await pub()).seo, { title: 'Tiêu đề Google', description: 'Mô tả Google' });
+  assert.equal((await ed('/bai-viet/thu-seo', json({ ...a, seo: { og_image: '/img/ailinh-toa-nha.jpg' } }, 'PUT'))).status, 200);
+  assert.deepEqual((await pub()).seo, { og_image: '/img/ailinh-toa-nha.jpg' });
+  assert.equal((await ed('/bai-viet/thu-seo', json({ ...a, seo: null }, 'PUT'))).status, 200);
+  assert.deepEqual((await pub()).seo, {});
+  for (const seo of [{ title: 'a'.repeat(71) }, { description: 'a'.repeat(171) }, { og_image: 'https://x.com/a.jpg' }]) {
+    const r = await ed('/bai-viet/thu-seo', json({ ...a, seo }, 'PUT'));
+    assert.equal(r.status, 400);
+    assert.ok(((await r.json()) as any).error.fields.seo);
+  }
+});
+
 test('việc làm: hr tạo vị trí mở → hiện ở /api/viec-lam; editor không được', async () => {
   const hr = await login('nhansu2@al.vn');
   const job = { group: 'kho', title: 'Thủ kho thử', summary: 'Quản lý xuất nhập kho thử nghiệm.', duties: ['Kiểm đếm'], requirements: ['Cẩn thận'], status: 'open', order: 9 };
